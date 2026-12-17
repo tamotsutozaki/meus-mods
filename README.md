@@ -22,6 +22,12 @@ In vanilla, the Copper Golem grabs a stack from the copper chest and wanders fro
 
 It works with single and double regular chests within 15 blocks to each side and 5 blocks up or down from the copper chest. Stand next to a copper chest and run `/meu golem plan` to see where each stack would go, and why.
 
+### Flat experience
+
+In vanilla, every level costs more experience than the last one: level 0 to 1 takes 7 points, level 15 to 16 takes 37 and level 30 to 31 takes 112. With Meu's Mods every level costs the same, 7 points by default, so level 31 is as easy to reach from 30 as level 1 is from 0.
+
+Spending levels follows the same rule: an enchantment that costs 3 levels takes the same amount of experience whether you're at level 5 or level 50. The experience bar works as usual.
+
 ## Requirements
 
 - Minecraft 26.3
@@ -44,18 +50,31 @@ Install it on the server, or just in your game for single player. All of its log
 		"stacks_per_trip": 4,
 		"group_similar_items": true,
 		"hurry_when_busy": true
+	},
+	"flat_experience": {
+		"enabled": true,
+		"points_per_level": 7
 	}
 }
 ```
 
+Every feature has an `enabled` field: set it to `false` to go back to vanilla behavior.
+
+**`copper_golem`**
+
 | Field | Default | What it does |
 |---|---|---|
-| `enabled` | `true` | Turns the feature off: the golem goes back to vanilla behavior. |
 | `horizontal_radius` | 15 | How far from the copper chest, to each side, the golem looks for chests. |
 | `vertical_radius` | 5 | How far up and down from the copper chest. |
 | `stacks_per_trip` | 4 | How many stacks it carries at once when they go to the same chest. |
 | `group_similar_items` | `true` | When off, items only go to chests that already hold the exact same item. |
 | `hurry_when_busy` | `true` | When off, the golem keeps its normal speed and pace. |
+
+**`flat_experience`**
+
+| Field | Default | What it does |
+|---|---|---|
+| `points_per_level` | 7 | Experience points needed for each level. 17 is a middle ground; 46 reaches level 30 with about the same total as vanilla. |
 
 ## Commands
 
@@ -66,7 +85,9 @@ Install it on the server, or just in your game for single player. All of its log
 
 ## Compatibility
 
-Mods that rewrite the Copper Golem's item-carrying behavior, such as Better Copper Golem, conflict with the Copper Golem feature: both replace the same code. Use one or the other.
+- Mods that rewrite the Copper Golem's item-carrying behavior, such as Better Copper Golem, conflict with the Copper Golem feature: both replace the same code. Use one or the other.
+- Mods that only change how much experience you get work fine with flat experience.
+- Mods that charge enchanting and anvil costs in points using the vanilla curve, such as Flat EXP Costs, don't break anything, but they're no longer needed: with flat experience, a level always costs the same. Their charges also stop matching the levels shown, so it's better to remove them.
 
 ## Building
 

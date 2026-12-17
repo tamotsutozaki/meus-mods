@@ -3,7 +3,7 @@
 	"id": "meusmods",
 	"version": "${version}",
 	"name": "Meu's Mods",
-	"description": "Small vanilla tweaks, each one can be turned off. Copper Golems know where every item goes: straight to the right chest, similar items kept together, several stacks per trip.",
+	"description": "Small vanilla tweaks, each one can be turned off. Copper Golems know where every item goes, and every experience level costs the same.",
 	"authors": ["tamotsutozaki"],
 	"contact": {
 		"sources": "https://github.com/tamotsutozaki/meus-mods",

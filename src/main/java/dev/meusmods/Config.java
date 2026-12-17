@@ -30,9 +30,19 @@ public final class Config {
 		).apply(i, Golem::new));
 	}
 
-	public record Valores(Golem golem) {
+	/** XP plano: todo nível custa os mesmos pontos (no jogo, cada nível pede mais que o anterior). */
+	public record Xp(boolean ligado, int pontosPorNivel) {
+		static final Xp PADRAO = new Xp(true, 7);
+		static final Codec<Xp> CODEC = RecordCodecBuilder.create(i -> i.group(
+			Codec.BOOL.optionalFieldOf("enabled", PADRAO.ligado).forGetter(Xp::ligado),
+			Codec.intRange(1, 10000).optionalFieldOf("points_per_level", PADRAO.pontosPorNivel).forGetter(Xp::pontosPorNivel)
+		).apply(i, Xp::new));
+	}
+
+	public record Valores(Golem golem, Xp xp) {
 		static final Codec<Valores> CODEC = RecordCodecBuilder.create(i -> i.group(
-			Golem.CODEC.optionalFieldOf("copper_golem", Golem.PADRAO).forGetter(Valores::golem)
+			Golem.CODEC.optionalFieldOf("copper_golem", Golem.PADRAO).forGetter(Valores::golem),
+			Xp.CODEC.optionalFieldOf("flat_experience", Xp.PADRAO).forGetter(Valores::xp)
 		).apply(i, Valores::new));
 	}
 
@@ -47,6 +57,11 @@ public final class Config {
 				"stacks_per_trip": 4,
 				"group_similar_items": true,
 				"hurry_when_busy": true
+			},
+			"flat_experience": {
+				"_help": "Every level costs the same amount of experience points. In vanilla, level 0 to 1 costs 7 points and each level costs more than the last.",
+				"enabled": true,
+				"points_per_level": 7
 			}
 		}
 		""";
