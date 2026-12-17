@@ -1,0 +1,14 @@
+{
+	"meusmods.command.reload.ok": "Config do Meu's Mods recarregada de %s",
+	"meusmods.command.reload.error": "Não deu pra ler %s (%s); usando o padrão.",
+	"meusmods.copper_golem.plan.disabled": "O Copper Golem organizador está desligado na config.",
+	"meusmods.copper_golem.plan.none": "Nenhum baú de cobre a até 8 blocos.",
+	"meusmods.copper_golem.plan.header": "Baú de cobre em %s: %s baús no alcance (%s blocos pros lados, %s pra cima e pra baixo).",
+	"meusmods.copper_golem.plan.stays": "fica no baú de cobre",
+	"meusmods.copper_golem.plan.chest": "baú em %s",
+	"meusmods.copper_golem.plan.empty": "O baú de cobre está vazio.",
+	"meusmods.copper_golem.reason.same_item": "já tem esse item",
+	"meusmods.copper_golem.reason.same_category": "tem itens da mesma categoria",
+	"meusmods.copper_golem.reason.same_kind": "tem itens do mesmo tipo",
+	"meusmods.copper_golem.reason.same_material": "tem itens do mesmo material"
+}

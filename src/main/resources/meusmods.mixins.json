@@ -1,0 +1,9 @@
+{
+	"required": true,
+	"package": "dev.meusmods.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": ["golem.TransporteDoGolemMixin"],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

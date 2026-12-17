@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "meusmods",
+	"version": "${version}",
+	"name": "Meu's Mods",
+	"description": "Small vanilla tweaks, each one can be turned off. Copper Golems know where every item goes: straight to the right chest, similar items kept together, several stacks per trip.",
+	"authors": ["tamotsutozaki"],
+	"contact": {
+		"sources": "https://github.com/tamotsutozaki/meus-mods",
+		"issues": "https://github.com/tamotsutozaki/meus-mods/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.meusmods.MeusMods"]
+	},
+	"mixins": ["meusmods.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": ">=0.169.0"
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"meusmods.command.reload.ok": "Meu's Mods config reloaded from %s",
+	"meusmods.command.reload.error": "Could not read %s (%s); using the defaults.",
+	"meusmods.copper_golem.plan.disabled": "The Copper Golem feature is turned off in the config.",
+	"meusmods.copper_golem.plan.none": "No copper chest within 8 blocks.",
+	"meusmods.copper_golem.plan.header": "Copper chest at %s: %s chests in range (%s blocks to each side, %s up and down).",
+	"meusmods.copper_golem.plan.stays": "stays in the copper chest",
+	"meusmods.copper_golem.plan.chest": "chest at %s",
+	"meusmods.copper_golem.plan.empty": "The copper chest is empty.",
+	"meusmods.copper_golem.reason.same_item": "already has this item",
+	"meusmods.copper_golem.reason.same_category": "has items of the same category",
+	"meusmods.copper_golem.reason.same_kind": "has items of the same kind",
+	"meusmods.copper_golem.reason.same_material": "has items of the same material"
+}
