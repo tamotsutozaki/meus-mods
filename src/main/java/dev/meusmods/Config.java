@@ -16,17 +16,19 @@ import org.jspecify.annotations.Nullable;
  * mundo. Lido quando o jogo abre e com /meu reload. Valor faltando ou errado volta ao padrão.
  */
 public final class Config {
-	/** Copper Golem organizador. Raios contados a partir do baú de cobre, em blocos pra cada lado. */
+	/** Copper Golem organizador. Raios contados a partir do baú de cobre, em blocos pra cada lado.
+	 * raioParado: até onde ele passeia sem trabalho, a partir do baú de cobre mais perto dele (0 = passeio do jogo). */
 	public record Golem(boolean ligado, int raioHorizontal, int raioVertical, int pilhasPorViagem, boolean agruparParecidos,
-		boolean acelerar) {
-		static final Golem PADRAO = new Golem(true, 15, 5, 4, true, true);
+		boolean acelerar, int raioParado) {
+		static final Golem PADRAO = new Golem(true, 15, 5, 4, true, true, 5);
 		static final Codec<Golem> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Codec.BOOL.optionalFieldOf("enabled", PADRAO.ligado).forGetter(Golem::ligado),
 			Codec.intRange(1, 48).optionalFieldOf("horizontal_radius", PADRAO.raioHorizontal).forGetter(Golem::raioHorizontal),
 			Codec.intRange(0, 32).optionalFieldOf("vertical_radius", PADRAO.raioVertical).forGetter(Golem::raioVertical),
 			Codec.intRange(1, 27).optionalFieldOf("stacks_per_trip", PADRAO.pilhasPorViagem).forGetter(Golem::pilhasPorViagem),
 			Codec.BOOL.optionalFieldOf("group_similar_items", PADRAO.agruparParecidos).forGetter(Golem::agruparParecidos),
-			Codec.BOOL.optionalFieldOf("hurry_when_busy", PADRAO.acelerar).forGetter(Golem::acelerar)
+			Codec.BOOL.optionalFieldOf("hurry_when_busy", PADRAO.acelerar).forGetter(Golem::acelerar),
+			Codec.intRange(0, 32).optionalFieldOf("idle_radius", PADRAO.raioParado).forGetter(Golem::raioParado)
 		).apply(i, Golem::new));
 	}
 
@@ -56,7 +58,8 @@ public final class Config {
 				"vertical_radius": 5,
 				"stacks_per_trip": 4,
 				"group_similar_items": true,
-				"hurry_when_busy": true
+				"hurry_when_busy": true,
+				"idle_radius": 5
 			},
 			"flat_experience": {
 				"_help": "Every level costs the same amount of experience points. In vanilla, level 0 to 1 costs 7 points and each level costs more than the last.",

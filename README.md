@@ -18,6 +18,7 @@ In vanilla, the Copper Golem grabs a stack from the copper chest and wanders fro
   4. the same material in the name (an oak door goes with oak things).
 - **Several stacks per trip.** When more than one stack goes to the same chest, it carries them together (4 stacks by default).
 - **Hurries when there's a lot to put away.** With many stacks waiting, it walks faster (up to 1.6×) and spends half the time at each chest.
+- **Stays close to home.** With nothing to put away, it strolls within 5 blocks of the nearest copper chest instead of wandering off, and walks back if it ended up farther than that.
 - **Nothing gets lost.** Items with no place to go stay in the copper chest. Empty chests are never picked, so they don't fill up with random items. If the golem dies or turns into a statue while carrying, everything it held drops.
 
 It works with single and double regular chests within 15 blocks to each side and 5 blocks up or down from the copper chest. Stand next to a copper chest and run `/meu golem plan` to see where each stack would go, and why.
@@ -49,7 +50,8 @@ Install it on the server, or just in your game for single player. All of its log
 		"vertical_radius": 5,
 		"stacks_per_trip": 4,
 		"group_similar_items": true,
-		"hurry_when_busy": true
+		"hurry_when_busy": true,
+		"idle_radius": 5
 	},
 	"flat_experience": {
 		"enabled": true,
@@ -69,6 +71,7 @@ Every feature has an `enabled` field: set it to `false` to go back to vanilla be
 | `stacks_per_trip` | 4 | How many stacks it carries at once when they go to the same chest. |
 | `group_similar_items` | `true` | When off, items only go to chests that already hold the exact same item. |
 | `hurry_when_busy` | `true` | When off, the golem keeps its normal speed and pace. |
+| `idle_radius` | 5 | How far from the nearest copper chest the golem strolls when it has nothing to do. `0` goes back to vanilla wandering. |
 
 **`flat_experience`**
 
